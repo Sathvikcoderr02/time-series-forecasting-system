@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forecasting Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <main class="container">
+      <header class="hero">
+        <p class="eyebrow">Time Series Intelligence</p>
+        <h1>Forecasting Command Center</h1>
+        <p class="subtitle">
+          Real-time 8-week state sales forecasts with auto-selected best model.
+        </p>
+      </header>
+
+      <section class="control-panel card">
+        <div class="input-group">
+          <label for="apiBase">API Base URL</label>
+          <input id="apiBase" type="text" value="http://127.0.0.1:8000" />
+        </div>
+        <div class="input-group">
+          <label for="stateSelect">Select State</label>
+          <select id="stateSelect"></select>
+        </div>
+        <button id="loadBtn">Load Forecast</button>
+      </section>
+
+      <section class="kpi-grid">
+        <article class="card kpi">
+          <p>Total Forecast</p>
+          <h2 id="kpiTotal">-</h2>
+        </article>
+        <article class="card kpi">
+          <p>Average / Week</p>
+          <h2 id="kpiAvg">-</h2>
+        </article>
+        <article class="card kpi">
+          <p>Selected Model</p>
+          <h2 id="kpiModel">-</h2>
+        </article>
+      </section>
+
+      <section class="card chart-wrap">
+        <div class="chart-header">
+          <h3>8-Week Forecast Curve</h3>
+          <span id="freqBadge" class="badge">-</span>
+        </div>
+        <canvas id="forecastChart"></canvas>
+      </section>
+
+      <section class="card table-wrap">
+        <h3>Prediction Table</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Week Date</th>
+              <th>Predicted Sales</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/ui/app.js"></script>
+  </body>
+</html>
